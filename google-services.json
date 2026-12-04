@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "885980565961",
+    "project_id": "aprovia-2ed66",
+    "storage_bucket": "aprovia-2ed66.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:885980565961:android:b37886921612b9d482d818",
+        "android_client_info": {
+          "package_name": "com.anonymous.aproviareactnative"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAQcH0ZSkSYdyM4d57bDUxKn2Htc9mJ0yc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

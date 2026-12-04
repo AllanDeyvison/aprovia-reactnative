@@ -17,7 +17,8 @@
       "permissions": [
         "android.permission.RECORD_AUDIO"
       ],
-      "package": "com.anonymous.aproviareactnative"
+      "package": "com.anonymous.aproviareactnative",
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
       "output": "static",
@@ -48,8 +49,13 @@
           "speechRecognitionPermission": "Permitir que o AprovIA reconheça sua fala para preencher mensagens."
         }
       ],
-      "expo-sharing"
-      , ["expo-notifications", { "defaultChannel": "aprovia-notifications" }]
+      "expo-sharing",
+      [
+        "expo-notifications",
+        {
+          "defaultChannel": "aprovia-notifications"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
@@ -62,6 +68,13 @@
         "NSSpeechRecognitionUsageDescription": "Permitir que o AprovIA reconheça sua fala para preencher mensagens.",
         "NSMicrophoneUsageDescription": "Permitir que o AprovIA use o microfone para ditar mensagens."
       }
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "3f29d9ed-f6ad-4b4a-879d-be9f2940b9f0"
+      }
+    },
+    "owner": "allandeyvison"
   }
 }

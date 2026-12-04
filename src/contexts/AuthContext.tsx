@@ -9,6 +9,7 @@ import { getSessionToken, setSessionToken } from "../services/sessionToken";
 import { onSessionInvalidated } from "../services/api";
 import { UserType } from "../models/UserType";
 import { ProfilePictureService, type ProfilePictureAsset } from "../services/ProfilePictureService";
+import { PushNotificationService } from "../services/PushNotificationService";
 interface AuthContextType {
   user: SessionUser | null;
   isAdmin: boolean;
@@ -142,7 +143,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
   const handleLogout = () => perform(async () => {
     setIsSigningOut(true);
-    try { await clearSession(); } finally { setIsSigningOut(false); }
+    try {
+      // Keep the access token alive while removing this device. Network failures must not trap the user in the session.
+      PushNotificationService.cancelPendingRegistration();
+      await PushNotificationService.unregisterCurrent();
+      await clearSession();
+    } finally { setIsSigningOut(false); }
   });
   const handleUpdateUser = (data: Omit<UpdateUserRequest, "id">) => perform(async () => {
     const token = getSessionToken();

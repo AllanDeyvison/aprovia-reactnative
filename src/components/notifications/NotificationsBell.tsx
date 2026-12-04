@@ -9,10 +9,10 @@ export function NotificationsBell() {
   const { theme } = useTheme();
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const { notices, unread, enable, markAllRead, open } = usePushNotifications();
+  const { notices, unread, state, error, enable, markAllRead, open } = usePushNotifications();
   const [visible, setVisible] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const activate = async () => setError(await enable());
+  const activate = async () => { await enable(); };
+  const status = state === "activating" ? "Ativando notificações…" : state === "enabled" ? "Notificações ativadas neste dispositivo." : state === "denied" ? "Permissão negada. Você pode tentar novamente ou liberar nas configurações do dispositivo." : state === "configuration" ? "Configuração do Expo pendente." : state === "token" ? "Não foi possível gerar o token do Expo." : state === "api" ? "Não foi possível registrar o dispositivo na API." : state === "unsupported" ? "Notificações push não estão disponíveis na web." : null;
   const panelWidth = Math.min(340, Math.max(0, width - 24));
   const panelHeight = Math.max(180, height - insets.top - insets.bottom - 24);
   return <>
@@ -25,7 +25,8 @@ export function NotificationsBell() {
         <Pressable accessibilityLabel="Fechar notificações" style={StyleSheet.absoluteFill} onPress={() => setVisible(false)} />
         <View accessibilityViewIsModal style={[styles.panel, { width: panelWidth, maxHeight: panelHeight, backgroundColor: theme.colors.surface, borderColor: theme.colors.border }]}>
           <View style={styles.top}><Text style={[styles.title, { color: theme.colors.text }]}>Notificações</Text><Pressable accessibilityRole="button" accessibilityLabel="Fechar" onPress={() => setVisible(false)}><X color={theme.colors.text} /></Pressable></View>
-          <Pressable accessibilityRole="button" onPress={() => void activate()}><Text style={{ color: theme.colors.primary, fontWeight: "800" }}>Ativar notificações neste dispositivo</Text></Pressable>
+          <Pressable accessibilityRole="button" disabled={state === "activating"} onPress={() => void activate()}><Text style={{ color: theme.colors.primary, fontWeight: "800" }}>{state === "enabled" ? "Notificações ativadas" : state === "activating" ? "Ativando…" : "Ativar notificações neste dispositivo"}</Text></Pressable>
+          {status ? <Text accessibilityRole={error ? "alert" : undefined} style={{ color: error ? theme.colors.error : theme.colors.textSecondary }}>{status}</Text> : null}
           {error ? <Text accessibilityRole="alert" style={{ color: theme.colors.error }}>{error}</Text> : null}
           <Pressable accessibilityRole="button" onPress={markAllRead}><Text style={{ color: theme.colors.primary }}>Marcar todas como lidas</Text></Pressable>
           <ScrollView style={styles.noticeScroll} contentContainerStyle={styles.noticeContent}>{notices.length ? notices.map(item => <Pressable key={item.id} onPress={() => { open(item); setVisible(false); }} style={[styles.item, { borderColor: theme.colors.border, opacity: item.read ? .65 : 1 }]}><Text style={{ color: theme.colors.text, fontWeight: "800" }}>{item.title}</Text><Text style={{ color: theme.colors.textSecondary }}>{item.body}</Text></Pressable>) : <Text style={{ color: theme.colors.textSecondary }}>Nenhum aviso recebido neste dispositivo.</Text>}</ScrollView>
