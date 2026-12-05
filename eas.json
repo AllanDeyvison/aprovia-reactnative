@@ -3,6 +3,17 @@
     "development": {
       "developmentClient": true,
       "distribution": "internal"
+    },
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_AUTH_API": "https://ca-aprovia-java.whitedesert-5854faf6.eastus.azurecontainerapps.io",
+        "EXPO_PUBLIC_API_URL": "https://aprovia-api-p6ggb.eastus.cloudapp.azure.com",
+        "EXPO_PUBLIC_ANDROID_NOTIFICATION_CHANNEL": "aprovia-notifications"
+      }
     }
   }
 }
